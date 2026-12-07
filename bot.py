@@ -50,10 +50,10 @@ async def prefix(ctx, new_prefix: str):
 async def send(ctx, count: int, delay: float, *, message: str):
     if not await check_access(ctx):
         return
-    if count < 1 or count > 5:
-        return await ctx.reply("Count must be between 1 and 5.")
+    if count < 1 or count > 100000:
+        return await ctx.reply("Count must be between 1 and 10000.")
     if delay < 2 or delay > 30:
-        return await ctx.reply("Delay must be between 2 and 30 seconds.")
+        return await ctx.reply("Delay must be between 2 and 30 second")
     if ctx.channel.id in active_tasks:
         return await ctx.reply("A test send is already running. Use the stop command.")
 
