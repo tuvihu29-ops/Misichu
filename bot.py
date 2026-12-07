@@ -99,13 +99,12 @@ async def image(ctx):
 async def reply(ctx, *, message: str):
     if not await check_access(ctx):
         return
-    reference = ctx.message.reference
-    if not reference or not reference.message_id:
-        return await ctx.reply("Use this command as a Discord reply to the message you want to answer.")
-    try:
-        target = await ctx.channel.fetch_message(reference.message_id)
-        await target.reply(message, mention_author=False)
-    except discord.HTTPException:
-        await ctx.reply("Could not reply to that message.")
 
-bot.run(TOKEN)
+    ref = ctx.message.reference
+
+    if not ref or not ref.message_id:
+        return await ctx.send("Reply to a message first.")
+
+    target = await ctx.channel.fetch_message(ref.message_id)
+
+    await target.reply(message, mention_author=False)
